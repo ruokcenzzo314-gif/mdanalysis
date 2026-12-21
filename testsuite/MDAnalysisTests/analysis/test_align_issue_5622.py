@@ -52,5 +52,8 @@ def test_duplicate_resids_in_different_segments():
         )
 
     assert ref_atoms.n_atoms == mobile_atoms.n_atoms == 15
-    assert_array_equal(ref_atoms.resindices, [0] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3)
-    assert_array_equal(mobile_atoms.resindices, [0] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3)
+    expected_resindices = (
+        [0] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3
+    )
+    assert_array_equal(ref_atoms.resindices, expected_resindices)
+    assert_array_equal(mobile_atoms.resindices, expected_resindices)
