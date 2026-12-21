@@ -11,7 +11,9 @@ from numpy.testing import assert_array_equal
 
 def test_duplicate_resids_in_different_segments():
     """Only discard the residue with a mismatching atom count."""
-    atom_resindex_ref = [0] * 3 + [1] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3
+    atom_resindex_ref = (
+        [0] * 3 + [1] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3
+    )
     atom_resindex_mobile = (
         [0] * 3 + [1] * 2 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3
     )
@@ -38,9 +40,7 @@ def test_duplicate_resids_in_different_segments():
         universe.add_TopologyAttr("resnames", ["ALA"] * 6)
         universe.add_TopologyAttr("masses", [12.0] * universe.atoms.n_atoms)
 
-    reference.add_TopologyAttr(
-        "names", ["C1", "C2", "C3"] * 6
-    )
+    reference.add_TopologyAttr("names", ["C1", "C2", "C3"] * 6)
     mobile.add_TopologyAttr(
         "names",
         ["C1", "C2", "C3", "C1", "C2"] + ["C1", "C2", "C3"] * 4,
@@ -52,8 +52,6 @@ def test_duplicate_resids_in_different_segments():
         )
 
     assert ref_atoms.n_atoms == mobile_atoms.n_atoms == 15
-    expected_resindices = (
-        [0] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3
-    )
+    expected_resindices = [0] * 3 + [2] * 3 + [3] * 3 + [4] * 3 + [5] * 3
     assert_array_equal(ref_atoms.resindices, expected_resindices)
     assert_array_equal(mobile_atoms.resindices, expected_resindices)
